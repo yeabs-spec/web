@@ -28,6 +28,34 @@ if (req.method === 'POST' && req.url === '/items') {
     });
 }
 
+else if (req.method === 'PUT' && req.url.startsWith('/items/')) {
+    const id = parseInt(req.url.split('/')[2]);
+    let body = '';
+
+    req.on('data', chunk => body += chunk);
+
+    req.on('end', () => {
+        const updatedData = JSON.parse(body);
+
+        fs.readFile(FILE, 'utf8', (err, data) => {
+            const items = JSON.parse(data || '[]');
+
+            const index = items.findIndex(item => item.id === id);
+
+            if (index !== -1) {
+                items[index] = { ...items[index], ...updatedData };
+
+                fs.writeFile(FILE, JSON.stringify(items, null, 2), () => {
+                    res.writeHead(200);
+                    res.end('Updated');
+                });
+            } else {
+                res.writeHead(404);
+                res.end('Item not found');
+            }
+        });
+    });
+}
 });
 server.listen(3000, () => {
     console.log('Server running on port 3000');
