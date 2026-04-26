@@ -56,6 +56,20 @@ else if (req.method === 'PUT' && req.url.startsWith('/items/')) {
         });
     });
 }
+else if (req.method === 'DELETE' && req.url.startsWith('/items/')) {
+    const id = parseInt(req.url.split('/')[2]);
+
+    fs.readFile(FILE, 'utf8', (err, data) => {
+        const items = JSON.parse(data || '[]');
+
+        const newItems = items.filter(item => item.id !== id);
+
+        fs.writeFile(FILE, JSON.stringify(newItems, null, 2), () => {
+            res.writeHead(200);
+            res.end('Item deleted');
+        });
+    });
+}
 });
 server.listen(3000, () => {
     console.log('Server running on port 3000');
