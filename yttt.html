@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>title</title>
+</head>
+<body>
+
+  <div id="coba"></div>
+  <div id="bottom"></div>
+
+
+  <script>
+let list=[];
+let count = document.createElement('div')
+document.getElementById('coba').append(count)
+
+
+const header = document.createElement('h3')
+      header.innerHTML='Crude Operation'
+      header.style.textDecoration='underline'
+
+    count.append(header)
+
+const input1 = document.createElement('input')
+      input1.placeholder='write ur list'
+
+const done = document.createElement('button')
+      done.innerHTML='done'
+      done.onclick = () =>{
+        list.push(input1.value)
+        console.log(list)
+
+        input1.value=""
+        
+        render()
+      }
+     
+      function render(value,index){
+
+
+
+
+        const divv = document.createElement('div')
+        
+        const textt = document.createElement('h3')
+              textt.innerHTML=list[list.length-1]
+
+        const delet = document.createElement('button')
+              delet.innerHTML='delete'
+              delet.style.marginRight='30px'
+              delet.style.marginleft='30px'
+              delet.onclick = () =>{
+    
+                list.splice(index,1)
+                divv.remove()
+
+
+              }
+
+        const edit = document.createElement('button')
+              edit.innerHTML='edit'
+              edit.style.marginRight='30px'
+              edit.style.marginleft='30px'
+              edit.onclick = () =>{
+                 
+                const inputt = document.createElement('input')
+                      input.innerHTML='put ur edit here'
+                
+                const done = document.createElement('button')
+                      done.innerHTML=('done')
+                      done.onclick =()=>{
+
+
+                       list[index] = newValue;
+                         textt.innerHTML = newValue;
+                         inputt.remove();
+                         doneEdit.remove();
+                     }
+
+                   edit.appendChild(inputt);
+                   inputt.appendChild(done);
+
+                }            
+
+
+            
+            divv.append(textt)
+            textt.append(delet)
+            textt.append(edit)
+            document.getElementById('bottom').append(divv)
+
+
+
+      }
+
+    count.append(input1)
+    count.append(done)
+  </script>
+  
+</body>
+</html>

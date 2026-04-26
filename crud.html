@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="divv" style="height: 600px; width: 600px;">
+
+        <canvas id="mychart"></canvas>
+    </div>
+
+    <script>
+
+        const data = {
+  labels: [],
+  datasets: [{
+    label: 'My First Dataset',
+    data: [],
+    backgroundColor: [
+      'rgb(255, 99, 132)',
+      'rgb(54, 162, 235)',
+      'rgb(255, 205, 86)'
+    ],
+    hoverOffset: 4
+  }]
+};
+
+const config = {
+  type: 'pie',
+  data: data,
+};
+
+const myChart = new Chart (document.getElementById('mychart'),config)
+let divv = document.getElementById('divv')
+
+const inputt = document.createElement('input')
+      inputt.placeholder="enter lable"
+
+const inputtt = document.createElement("input")
+      inputtt.placeholder='enter value'
+
+const btn = document.createElement('button')
+      btn.innerHTML="done"
+      btn.onclick =() =>{
+        data.labels.push(inputt.value)
+        data.datasets[0].data.push(inputtt.value)
+        myChart.update();
+        inputt.value=""
+        inputtt.value=""
+      }
+
+      divv.append(inputt,inputtt,btn)
+
+
+    </script>
+    
+</body>
+</html>

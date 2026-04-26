@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>title</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div  id="divv"  style="width: 600px; height: 600px;">
+<canvas id="mychart" ></canvas>
+
+  </div>
+ 
+
+  <script>
+
+
+
+
+
+const data = {
+  labels: [],
+  datasets: [{
+    label: 'My First Dataset',
+    data: [],
+    backgroundColor: [
+      'rgba(255, 99, 132, 0.2)',
+      'rgba(255, 159, 64, 0.2)',
+      'rgba(255, 205, 86, 0.2)',
+      'rgba(75, 192, 192, 0.2)',
+      'rgba(54, 162, 235, 0.2)',
+      'rgba(153, 102, 255, 0.2)',
+      'rgba(201, 203, 207, 0.2)'
+    ],
+    borderColor: [
+      'rgb(255, 99, 132)',
+      'rgb(255, 159, 64)',
+      'rgb(255, 205, 86)',
+      'rgb(75, 192, 192)',
+      'rgb(54, 162, 235)',
+      'rgb(153, 102, 255)',
+      'rgb(201, 203, 207)'
+    ],
+    borderWidth: 1
+  }]
+};
+
+
+const config = {
+  type: 'bar',
+  data: data,
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    }
+  },
+};
+let mainn = document.getElementById('divv')
+const myChart = new Chart(document.getElementById('mychart'),config)
+
+const inp = document.createElement('input')
+      inp.placeholder="enter lable"
+
+const inpp = document.createElement('input')
+      inpp.placeholder='enter value'
+
+const dbtn = document.createElement('button')
+      dbtn.innerHTML='done'
+      dbtn.onclick=()=>{
+   
+        data.labels.push(inp.value)
+        data.datasets[0].data.push(inpp.value)
+        myChart.update();
+        inp.value=""
+        inpp.value=""
+
+
+      }
+
+  divv.append(inp,inpp,dbtn);
+  
+  </script>
+
+  
+</body>
+</html>
